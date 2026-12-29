@@ -1,8 +1,8 @@
 import os
 import sys
 import fitz
-import shutil
 import subprocess
+import urllib.request
 from PIL import Image
 from music21 import converter
 
@@ -28,7 +28,12 @@ else:
 
 if sys.platform.startswith("linux"):
     apkname = "MuseScore.AppImage"
-    shutil.move(os.path.realpath(f"{MODEL_DIR}/{apkname}"), f"./{apkname}")
+    apk_url = (
+        "https://modelscope.cn/models/worm-holes/syncers/"
+        "resolve/master/mscore/MuseScore.AppImage"
+    )
+    if not os.path.exists(f"./{apkname}"):
+        urllib.request.urlretrieve(apk_url, f"./{apkname}")
     extra_dir = "squashfs-root"
     if not os.path.exists(extra_dir):
         subprocess.run(["chmod", "+x", f"./{apkname}"])
